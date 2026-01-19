@@ -253,7 +253,6 @@ const DataSource = (props: DataSourceProps): JSX.Element => {
   const handleScanTaskConfigClose = async (isOk?: boolean) => {
     setScanTaskConfigOpen(false);
     if (isOk && scanDataSource) {
-      message.success(intl.get('Global.scanTaskSuccess'));
       // 清空数据源
       setScanDataSource(null);
     }
