@@ -163,6 +163,13 @@ const TaskExecution: React.FC<TaskExecutionProps> = ({ scanDetail, scheduleStatu
     }
   }, [visible]);
 
+  useEffect(() => {
+    if (visible && scanDetail?.type === 2) {
+      // 只调用一次，不依赖searchText
+      fetchHistoryList(1, historyPagination.pageSize);
+    }
+  }, [visible && scanDetail?.type]);
+
   // 查看历史任务详情
   const handleViewHistoryTask = (record: ScanTaskType.ScheduleHistoryItem) => {
     setSelectedHistoryTask(record);
