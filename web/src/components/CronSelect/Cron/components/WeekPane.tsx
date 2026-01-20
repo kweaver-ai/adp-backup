@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import intl from 'react-intl-universal';
 import { Checkbox, Col, Radio, Row } from 'antd';
-import WeekSelect, { weekOptionsObj } from './WeekSelect';
+import WeekSelect from './WeekSelect';
 import locales from '../../locales';
 
 const RadioGroup = Radio.Group;
@@ -121,11 +121,21 @@ function WeekPane(props: any): JSX.Element {
   const checkList = useMemo(() => {
     const disabled = currentRadio !== 6;
 
+    const weekLabels = {
+      1: intl.get('CronSelect.SUN'),
+      2: intl.get('CronSelect.MON'),
+      3: intl.get('CronSelect.TUE'),
+      4: intl.get('CronSelect.WED'),
+      5: intl.get('CronSelect.THU'),
+      6: intl.get('CronSelect.FRI'),
+      7: intl.get('CronSelect.SAT'),
+    };
+
     return weekOptions.map((item) => {
       return (
         <Col key={item} span={3}>
           <Checkbox disabled={disabled} value={item}>
-            {weekOptionsObj[item]}
+            {weekLabels[item]}
           </Checkbox>
         </Col>
       );
